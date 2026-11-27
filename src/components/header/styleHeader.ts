@@ -5,6 +5,8 @@ export const Nav = styled.nav`
   width: 100%;
   height: 65px;
   padding: 0 20px;
+  /* Padding counts inside the width so the header doesn't overflow the window */
+  box-sizing: border-box;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -61,6 +63,42 @@ export const DesktopLinks = styled.ul`
       text-decoration: underline;
       opacity: 1;
     }
+  }
+`;
+
+// Social icons at the far right of the header, laptops only
+// (phones show them in the sliding menu instead)
+export const SocialLinks = styled.div`
+  display: none;
+  align-items: center;
+  gap: 16px;
+  margin-left: auto;
+
+  @media (min-width: 821px) {
+    display: flex;
+  }
+
+  a {
+    display: flex;
+    color: var(--color-black);
+
+    &:hover {
+      opacity: 0.6;
+    }
+  }
+
+  svg {
+    font-size: 24px;
+  }
+`;
+
+// Row of social icons at the bottom of the phone menu
+export const SocialRow = styled.li`
+  display: flex;
+  gap: 16px;
+
+  a {
+    display: flex;
   }
 `;
 

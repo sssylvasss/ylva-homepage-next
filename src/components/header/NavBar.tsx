@@ -1,8 +1,8 @@
 "use client"
 import React, { useState } from "react";
 import Link from "next/link";
-import { Nav, TitleText, TitleLink, DesktopLinks } from "./styleHeader";
-import RightNavBar, { NAV_LINKS } from "./RightNavBar";
+import { Nav, TitleText, TitleLink, DesktopLinks, SocialLinks } from "./styleHeader";
+import RightNavBar, { NAV_LINKS, SOCIAL_LINKS } from "./RightNavBar";
 import Burger from "./Burger";
 import { usePathname } from "next/navigation";
 
@@ -29,6 +29,19 @@ const NavBar: React.FC = () => {
           </li>
         ))}
       </DesktopLinks>
+      <SocialLinks>
+        {SOCIAL_LINKS.map(({ href, label, Icon }) => (
+          <a
+            key={href}
+            href={href}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={label}
+          >
+            <Icon />
+          </a>
+        ))}
+      </SocialLinks>
       <Burger open={open} setOpen={setOpen} />
       <RightNavBar open={open} setOpen={setOpen} />
     </Nav>
