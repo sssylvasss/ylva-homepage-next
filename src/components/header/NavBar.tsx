@@ -20,12 +20,18 @@ const NavBar: React.FC = () => {
       <DesktopLinks>
         {NAV_LINKS.map((link) => (
           <li key={link.href}>
-            <Link
-              href={link.href}
-              aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-            >
-              {link.label}
-            </Link>
+            {link.external ? (
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                href={link.href}
+                aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            )}
           </li>
         ))}
       </DesktopLinks>

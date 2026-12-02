@@ -5,12 +5,14 @@ import InstagramIcon from "@mui/icons-material/Instagram";
 import LinkedInIcon from "./LinkedInOutlineIcon";
 import { Ul, SocialRow } from "./styleHeader";
 
-// Pages in the menu, shared by the phone menu and the laptop menu
-export const NAV_LINKS = [
+// Pages in the menu, shared by the phone menu and the laptop menu.
+// External links open in a new tab.
+export const NAV_LINKS: { href: string; label: string; external?: boolean }[] = [
   { href: "/art", label: "COLLAGES" },
   { href: "/video", label: "VIDEO" },
   { href: "/code", label: "CODE" },
   { href: "/cv", label: "CV" },
+  { href: "https://ylvalandofflindberg.myshopify.com", label: "SHOP", external: true },
   { href: "/contact", label: "CONTACT" },
 ];
 
@@ -38,9 +40,20 @@ const RightNavBar: React.FC<RightNavBarProps> = ({ open, setOpen }) => {
     <Ul open={open}>
       {NAV_LINKS.map((link) => (
         <li key={link.href}>
-          <Link href={link.href} onClick={() => setOpen(false)}>
-            {link.label}
-          </Link>
+          {link.external ? (
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+            </a>
+          ) : (
+            <Link href={link.href} onClick={() => setOpen(false)}>
+              {link.label}
+            </Link>
+          )}
         </li>
       ))}
       <SocialRow>
@@ -48,8 +61,8 @@ const RightNavBar: React.FC<RightNavBarProps> = ({ open, setOpen }) => {
           <a
             key={href}
             href={href}
-            target="_blank"
-            rel="noopener noreferrer"
+            target='_blank'
+            rel='noopener noreferrer'
             aria-label={label}
             onClick={() => setOpen(false)}
           >
