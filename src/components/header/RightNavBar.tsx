@@ -7,14 +7,19 @@ import { Ul, SocialRow } from "./styleHeader";
 
 // Pages in the menu, shared by the phone menu and the laptop menu.
 // External links open in a new tab.
-export const NAV_LINKS: { href: string; label: string; external?: boolean }[] = [
-  { href: "/art", label: "COLLAGES" },
-  { href: "/video", label: "VIDEO" },
-  { href: "/code", label: "CODE" },
-  { href: "/cv", label: "CV" },
-  { href: "https://ylvalandofflindberg.myshopify.com", label: "SHOP", external: true },
-  { href: "/contact", label: "CONTACT" },
-];
+export const NAV_LINKS: { href: string; label: string; external?: boolean }[] =
+  [
+    { href: "/art", label: "COLLAGES" },
+    { href: "/video", label: "VIDEO" },
+    { href: "/code", label: "CODE" },
+    { href: "/cv", label: "CV" },
+    { href: "/contact", label: "CONTACT" },
+    {
+      href: "https://ylvalandofflindberg.myshopify.com",
+      label: "SHOP",
+      external: true,
+    },
+  ];
 
 // Social icons, shared by the phone menu and the laptop header
 export const SOCIAL_LINKS = [
@@ -43,8 +48,8 @@ const RightNavBar: React.FC<RightNavBarProps> = ({ open, setOpen }) => {
           {link.external ? (
             <a
               href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target='_blank'
+              rel='noopener noreferrer'
               onClick={() => setOpen(false)}
             >
               {link.label}
