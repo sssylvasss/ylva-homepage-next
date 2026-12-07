@@ -15,7 +15,7 @@ export const NAV_LINKS: { href: string; label: string; external?: boolean }[] =
     { href: "/cv", label: "CV" },
     { href: "/contact", label: "CONTACT" },
     {
-      href: "https://ylvalandofflindberg.myshopify.com",
+      href: "https://shop.ylvalandofflindberg.com",
       label: "SHOP",
       external: true,
     },
