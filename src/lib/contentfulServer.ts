@@ -1,30 +1,16 @@
+import "server-only";
 import { createClient, EntryFieldTypes } from "contentful";
 import type { Asset, AssetFields, Entry, UnresolvedLink } from "contentful";
 
-// Server-only singleton Contentful client.
-// Falls back to NEXT_PUBLIC_* names to avoid host env changes; still server-side only.
+// Server-only singleton Contentful client. The tokens are never NEXT_PUBLIC_, and
+// "server-only" makes the build fail if a client component imports this module.
 const env = process.env;
 
-const contentfulSpaceId =
-  env.CONTENTFUL_SPACE_ID || env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID || "";
+const contentfulSpaceId = env.CONTENTFUL_SPACE_ID || "";
+const deliveryToken = env.CONTENTFUL_DELIVERY_TOKEN || "";
+const previewToken = env.CONTENTFUL_PREVIEW_TOKEN || "";
 
-const deliveryToken =
-  env.CONTENTFUL_DELIVERY_TOKEN ||
-  env.NEXT_PUBLIC_CONTENTFUL_DELIVERY_TOKEN ||
-  "";
-
-// Support both correct PREVIEW_TOKEN and common typo PREVIEW_TOKE
-const previewToken =
-  env.CONTENTFUL_PREVIEW_TOKEN ||
-  env.NEXT_PUBLIC_CONTENTFUL_PREVIEW_TOKEN ||
-  env.NEXT_PUBLIC_CONTENTFUL_PREVIEW_TOKE ||
-  "";
-
-const rawPreview = (
-  env.CONTENTFUL_IS_PREVIEW ??
-  env.NEXT_PUBLIC_IS_PREVIEW ??
-  "false"
-)
+const rawPreview = (env.CONTENTFUL_IS_PREVIEW ?? "false")
   .toString()
   .trim()
   .toLowerCase();
@@ -33,11 +19,12 @@ const isPreview =
 
 if (!contentfulSpaceId)
   console.warn(
-    "CONTENTFUL_SPACE_ID/NEXT_PUBLIC_CONTENTFUL_SPACE_ID is not set"
+    "CONTENTFUL_SPACE_ID is not set"
   );
 
-const client = createClient({
+export const client = createClient({
   space: contentfulSpaceId,
+  environment: env.CONTENTFUL_ENVIRONMENT || "master",
   accessToken: isPreview ? previewToken : deliveryToken,
   host: isPreview ? "preview.contentful.com" : undefined,
 });

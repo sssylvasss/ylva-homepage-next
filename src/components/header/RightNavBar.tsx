@@ -14,11 +14,7 @@ export const NAV_LINKS: { href: string; label: string; external?: boolean }[] =
     { href: "/code", label: "CODE" },
     { href: "/cv", label: "CV" },
     { href: "/contact", label: "CONTACT" },
-    {
-      href: "https://shop.ylvalandofflindberg.com",
-      label: "SHOP",
-      external: true,
-    },
+    { href: "/shop", label: "SHOP" },
   ];
 
 // Social icons, shared by the phone menu and the laptop header

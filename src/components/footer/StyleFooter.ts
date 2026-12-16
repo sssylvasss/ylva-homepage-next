@@ -23,6 +23,27 @@ export const BottomTextWrapper = styled.div`
   border-top: 1px solid #eee;
 `;
 
+// Policy and withdrawal links for the shop
+export const ShopLinks = styled.ul`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 20px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+
+  li {
+    list-style: none;
+  }
+  a {
+    color: #333;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+`;
+
 export const Text = styled.p`
   margin: 5px 0;
   font-size: 14px;

@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd ~/Documents/shop-upload 2>&1 && ls -la gelato-jpg shop-bilder)",
+      "Read(//Users/ylvalandofflindberg/Documents/**)",
+      "Bash(node -e \"for \\(const p of ['stripe','resend','zod','contentful-management','contentful-migration','@contentful/rich-text-types','@contentful/rich-text-react-renderer']\\) console.log\\(p, require\\('./node_modules/'+p+'/package.json'\\).version\\)\")",
+      "Bash(awk '/interface ShippingRateData {/{f=1} f&&/[a-z_]+\\\\??:/{print NR\": \"$0} /^        }$/{if\\(f\\)exit}' Sessions.d.ts)"
+    ]
+  }
+}

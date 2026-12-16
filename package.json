@@ -6,9 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "shop:migrate": "tsx scripts/contentful/run-migration.ts",
+    "shop:upload": "tsx scripts/shop/upload.ts",
+    "typecheck": "tsc --noEmit && tsc -p scripts",
+    "shop:resend-dns": "tsx scripts/shop/resend-dns.ts"
   },
   "dependencies": {
+    "@contentful/rich-text-react-renderer": "^16.3.0",
+    "@contentful/rich-text-types": "^17.3.0",
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.0",
     "@mui/icons-material": "^5.15.13",
@@ -18,14 +24,22 @@
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-player": "^2.15.1",
-    "styled-components": "^6.1.8"
+    "resend": "^6.45.0",
+    "server-only": "^0.0.1",
+    "stripe": "^23.3.0",
+    "styled-components": "^6.1.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
     "@types/node": "^20.11.28",
     "@types/react": "^18.2.66",
+    "contentful-management": "^12.21.1",
+    "contentful-migration": "^5.1.1",
     "eslint": "^9.19.0",
     "eslint-config-next": "^16.3.0",
+    "node-html-parser": "^9.0.22",
+    "tsx": "^4.23.16",
     "typescript": "^5.4.2",
     "typescript-eslint": "^8.46.0"
   }
