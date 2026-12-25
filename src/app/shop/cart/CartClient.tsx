@@ -16,6 +16,7 @@ import {
   Muted,
   Notice,
   PageTitle,
+  QuantityButton,
   QuantityControls,
   Text,
   TextButton,
@@ -108,22 +109,22 @@ export default function CartClient({ variants, swish }: CartClientProps) {
                 {variant.sizeLabel}, {variant.borderless ? "borderless" : "white border"}
               </p>
               <QuantityControls>
-                <button
+                <QuantityButton
                   type="button"
                   aria-label={`One less ${variant.title}`}
                   onClick={() => setQuantity(variantId, quantity - 1)}
                 >
                   −
-                </button>
+                </QuantityButton>
                 <span aria-label="Quantity">{quantity}</span>
-                <button
+                <QuantityButton
                   type="button"
                   aria-label={`One more ${variant.title}`}
                   disabled={quantity >= MAX_QUANTITY}
                   onClick={() => setQuantity(variantId, quantity + 1)}
                 >
                   +
-                </button>
+                </QuantityButton>
                 <TextButton type="button" onClick={() => removeFromCart([variantId])}>
                   Remove
                 </TextButton>

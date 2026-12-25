@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import styled from "styled-components";
+import styled, { css } from "styled-components";
 import { ContentWrapper, thinBold } from "../../styles/globalStyledComponents";
 
 // Shop styles: CSS variables from globals.css, square corners, little chrome.
@@ -119,18 +119,6 @@ export const ProductLayout = styled.div`
     gap: 50px;
     align-items: start;
   }
-`;
-
-export const ImageColumn = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-`;
-
-export const ProductImage = styled(Image)`
-  display: block;
-  width: 100%;
-  height: auto;
 `;
 
 export const InfoColumn = styled.div`
@@ -299,19 +287,21 @@ export const QuantityControls = styled.div`
   align-items: center;
   gap: 8px;
   margin-top: 8px;
+`;
 
-  button {
-    width: 30px;
-    height: 30px;
-    border: 1px solid #ccc;
-    border-radius: 0;
-    background: var(--color-white);
-    color: var(--color-black);
-    font-family: inherit;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  button:disabled {
+// The − and + buttons next to the quantity
+export const QuantityButton = styled.button`
+  width: 30px;
+  height: 30px;
+  border: 1px solid #ccc;
+  border-radius: 0;
+  background: var(--color-white);
+  color: var(--color-black);
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+
+  &:disabled {
     opacity: 0.4;
     cursor: default;
   }
@@ -454,4 +444,122 @@ export const RichTextBody = styled.div`
     text-decoration: underline;
     text-underline-offset: 3px;
   }
+`;
+
+// ---------------------------------------------------------------- product gallery
+
+export const GalleryRoot = styled.section`
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+`;
+
+// Square frame so the page does not jump between portrait and square images
+export const GalleryMain = styled.div`
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #f4f4f4;
+  touch-action: pan-y;
+`;
+
+export const GalleryImage = styled(Image)`
+  object-fit: contain;
+`;
+
+const galleryArrow = css`
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  padding: 4px;
+  border: 0;
+  background: none;
+  color: var(--color-black);
+  cursor: pointer;
+  opacity: 0.7;
+
+  & svg {
+    font-size: 44px;
+
+    @media (min-width: 821px) {
+      font-size: 52px;
+    }
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+    opacity: 1;
+  }
+`;
+
+export const GalleryArrowBack = styled.button`
+  ${galleryArrow}
+  left: 4px;
+
+  & svg {
+    transform: scaleX(-1);
+  }
+`;
+
+export const GalleryArrowForward = styled.button`
+  ${galleryArrow}
+  right: 4px;
+`;
+
+export const GalleryThumbs = styled.ul`
+  list-style: none;
+  margin: 0;
+  padding: 2px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
+export const GalleryThumb = styled.button`
+  position: relative;
+  display: block;
+  width: 64px;
+  aspect-ratio: 1 / 1;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #f4f4f4;
+  cursor: pointer;
+  opacity: 0.6;
+
+  @media (min-width: 521px) {
+    width: 84px;
+  }
+
+  &:hover {
+    opacity: 1;
+  }
+  &[aria-current="true"] {
+    opacity: 1;
+    outline: 1px solid var(--color-black);
+    outline-offset: 2px;
+  }
+  &:focus-visible {
+    opacity: 1;
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+  }
+`;
+
+export const GalleryThumbImage = styled(Image)`
+  object-fit: cover;
+`;
+
+// Read by screen readers, not shown
+export const VisuallyHidden = styled.span`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 `;

@@ -5,15 +5,14 @@ import Link from "next/link";
 import type { PublicProduct } from "../../../lib/shop/content";
 import { formatPrice } from "../../../lib/shop/config";
 import { addToCart } from "../../../lib/shop/cart";
+import ProductGallery from "../../../components/shop/ProductGallery";
 import RichText from "../../../components/shop/RichText";
 import {
   Button,
   Description,
-  ImageColumn,
   InfoColumn,
   Notice,
   Price,
-  ProductImage,
   ProductLayout,
   ProductTitle,
   SizeFieldset,
@@ -40,19 +39,8 @@ export default function ProductClient({ product }: { product: PublicProduct }) {
 
   return (
     <ProductLayout>
-      <ImageColumn>
-        {images.map((image, i) => (
-          <ProductImage
-            key={image.url}
-            src={image.url}
-            alt={image.alt || product.title}
-            width={image.width}
-            height={image.height}
-            sizes="(max-width: 820px) 90vw, 55vw"
-            priority={i === 0}
-          />
-        ))}
-      </ImageColumn>
+      {/* New key when the image set changes (borderless size), so it starts at image 1 */}
+      <ProductGallery key={images.map((i) => i.url).join("|")} images={images} title={product.title} />
 
       <InfoColumn>
         <ProductTitle>{product.title}</ProductTitle>
